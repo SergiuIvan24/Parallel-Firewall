@@ -7,10 +7,11 @@
 #include "packet.h"
 
 typedef struct so_consumer_ctx_t {
-	struct so_ring_buffer_t *producer_rb;
-
-    /* TODO: add synchronization primitives for timestamp ordering */
+    so_ring_buffer_t *producer_rb;
+    int out_fd;
+    pthread_mutex_t *file_mutex;
 } so_consumer_ctx_t;
+
 
 int create_consumers(pthread_t *tids,
 					int num_consumers,

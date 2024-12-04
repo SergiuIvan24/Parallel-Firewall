@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: BSD-3-Clause
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -15,7 +14,7 @@
 
 #define SO_RING_SZ		(PKT_SZ * 1000)
 
-pthread_mutex_t MUTEX_LOG;
+pthread_mutex_t MUTEX_LOG = PTHREAD_MUTEX_INITIALIZER;
 
 void log_lock(bool lock, void *udata)
 {
@@ -70,9 +69,12 @@ int main(int argc, char **argv)
 
 	/* TODO: wait for child threads to finish execution*/
 	(void) threads;
+	for (int i = 0; i < num_consumers; i++)
+		pthread_join(thread_ids[i], NULL);
+
+	ring_buffer_destroy(&ring_buffer);
 
 	free(thread_ids);
 
 	return 0;
 }
-

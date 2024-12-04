@@ -5,6 +5,8 @@
 
 #include <sys/types.h>
 #include <string.h>
+#include <stdbool.h>
+
 
 typedef struct so_ring_buffer_t {
 	char *data;
@@ -15,7 +17,13 @@ typedef struct so_ring_buffer_t {
 	size_t len;
 	size_t cap;
 
+	bool stop;
+
 	/* TODO: Add syncronization primitives */
+	pthread_mutex_t mutex;
+	pthread_mutex_t file_mutex;
+    pthread_cond_t not_empty;
+    pthread_cond_t not_full;
 } so_ring_buffer_t;
 
 int     ring_buffer_init(so_ring_buffer_t *rb, size_t cap);
